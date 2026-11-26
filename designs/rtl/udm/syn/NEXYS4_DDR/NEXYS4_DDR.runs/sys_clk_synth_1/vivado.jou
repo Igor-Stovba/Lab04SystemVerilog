@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Oct 27 00:09:30 2026
+# Process ID         : 768099
+# Current directory  : /home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.runs/sys_clk_synth_1
+# Command line       : vivado -log sys_clk.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source sys_clk.tcl
+# Log file           : /home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.runs/sys_clk_synth_1/sys_clk.vds
+# Journal file       : /home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.runs/sys_clk_synth_1/vivado.jou
+# Running On         : acer-swift3
+# Platform           : Arch
+# Operating System   : Arch Linux
+# Processor Detail   : Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+# CPU Frequency      : 2900.218 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 33521 MB
+# Swap memory        : 0 MB
+# Total Virtual      : 33521 MB
+# Available Virtual  : 9713 MB
+#-----------------------------------------------------------
+source sys_clk.tcl -notrace

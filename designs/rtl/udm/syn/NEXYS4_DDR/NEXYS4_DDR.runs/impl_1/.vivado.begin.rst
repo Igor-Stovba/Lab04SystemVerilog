@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="igor" Host="acer-swift3" Pid="201347" HostCore="8" HostMemory="32735740">
+    </Process>
+</ProcessHandle>
+<?xml version="1.0"?>
+<ProcessHandle Version="1" Minor="0">
+    <Process Command="vivado" Owner="igor" Host="acer-swift3" Pid="211512" HostCore="8" HostMemory="32735740">
+    </Process>
+</ProcessHandle>

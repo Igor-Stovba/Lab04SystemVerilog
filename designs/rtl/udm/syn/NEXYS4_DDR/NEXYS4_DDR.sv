@@ -90,6 +90,10 @@ localparam CSR_LED_ADDR         = 32'h00000000;
 localparam CSR_SW_ADDR          = 32'h00000004;
 localparam TESTMEM_ADDR         = 32'h80000000;
 
+localparam MAT_A_ADDR = 32'h1000_0000;
+localparam MAT_B_ADDR = 32'h1000_0020;
+localparam MAT_C_ADDR = 32'h1000_0040;
+
 localparam TESTMEM_WSIZE_POW    = 10;
 localparam TESTMEM_WSIZE        = 2**TESTMEM_WSIZE_POW;
 
@@ -131,6 +135,18 @@ assign udm_bus.ack = udm_bus.req;   // bus always ready to accept request
 logic udm_csr_resp, udm_testmem_resp;
 logic [31:0] udm_csr_rdata;
 
+logic [31: 0] csr_elem_max_a [7: 0];
+logic [31: 0] csr_elem_max_b [7: 0];
+logic [31: 0] csr_elem_max_c [3: 0];
+
+MatrixMult matrix_mult (
+    .mat_a(csr_elem_max_a),
+    .mat_b(csr_elem_max_b),
+    .mat_c(csr_elem_max_c),
+    .clk(clk_gen),
+    .rst_i(srst)
+);
+
 // bus request
 always @(posedge clk_gen)
     begin
@@ -140,6 +156,15 @@ always @(posedge clk_gen)
     if (srst)
         begin
         LED <= 16'hffff;
+        end
+
+    if (srst)
+        begin
+            for (int i = 0; i < 8; i++)
+            begin
+                csr_elem_max_a[i] <= 0;
+                csr_elem_max_b[i] <= 0;
+            end
         end
     
     else
@@ -151,6 +176,10 @@ always @(posedge clk_gen)
             if (udm_bus.we)     // writing
                 begin
                 if (udm_bus.addr == CSR_LED_ADDR) LED <= udm_bus.wdata;
+                if (udm_bus.addr >= MAT_A_ADDR && udm_bus.addr < MAT_B_ADDR)
+                    csr_elem_max_a[(udm_bus.addr - MAT_A_ADDR) >> 2] <= udm_bus.wdata;
+                if (udm_bus.addr >= MAT_B_ADDR && udm_bus.addr < MAT_C_ADDR)
+                    csr_elem_max_b[(udm_bus.addr - MAT_B_ADDR) >> 2] <= udm_bus.wdata;
                 end
             
             else                // reading
@@ -164,6 +193,26 @@ always @(posedge clk_gen)
                     begin
                     udm_csr_resp <= 1'b1;
                     udm_csr_rdata <= SW;
+                    end
+                if (udm_bus.addr == MAT_C_ADDR + 0)
+                    begin
+                        udm_csr_resp <= 1'b1;
+                        udm_csr_rdata <= csr_elem_max_c[0];
+                    end
+                if (udm_bus.addr == MAT_C_ADDR + 4)
+                    begin
+                        udm_csr_resp <= 1'b1;
+                        udm_csr_rdata <= csr_elem_max_c[1];
+                    end
+                if (udm_bus.addr == MAT_C_ADDR + 8)
+                    begin
+                        udm_csr_resp <= 1'b1;
+                        udm_csr_rdata <= csr_elem_max_c[2];
+                    end
+                if (udm_bus.addr == MAT_C_ADDR + 12)
+                    begin
+                        udm_csr_resp <= 1'b1;
+                        udm_csr_rdata <= csr_elem_max_c[3];
                     end
                 udm_testmem_resp <= udm_testmem_enb;
                 end

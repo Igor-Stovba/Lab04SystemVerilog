@@ -1,0 +1,18 @@
+0.7
+2020.2
+Jun 16 2026
+11:12:08
+/home/igor/projects/activecore/designs/rtl/ram/ram.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/ram/ram_dual.v,,ram,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/ram/ram_dual.v,1793048678,verilog,,,,ram_dual,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/ram/ram_dual_memsplit.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/ram/ram.v,,ram_dual_memsplit,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/reset_sync/reset_sync.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/ram/ram_dual_memsplit.v,,reset_sync,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/hw/uart_rx.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/udm/hw/udm_controller.v,,uart_rx,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/hw/uart_tx.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/reset_sync/reset_sync.v,,uart_tx,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/hw/udm.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/udm/hw/uart_rx.v,,udm,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/hw/udm_controller.v,1793048678,verilog,,/home/igor/projects/activecore/designs/rtl/udm/hw/uart_tx.v,,udm_controller,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/MatrixMult.sv,1794497564,systemVerilog,,,,MatrixMult,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.ip_user_files/ip/sys_clk/sys_clk_sim_netlist.v,1793049012,verilog,,,,sys_clk;sys_clk_clk_wiz,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.sim/sim_1/behav/xsim/glbl.v,1773749341,verilog,,,,glbl,,uvm,,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.sv,1794497707,systemVerilog,,,,MemSplit32;NEXYS4_DDR,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/tb/tb.sv,1793273375,systemVerilog,,/home/igor/projects/activecore/designs/rtl/udm/syn/NEXYS4_DDR/NEXYS4_DDR.sv,/home/igor/projects/activecore/designs/rtl/udm/tb/udm.svh,tb,,uvm,../../../../../../../../../../../testing/2026.1/data/rsb/busdef,,,,,
+/home/igor/projects/activecore/designs/rtl/udm/tb/udm.svh,1793048678,verilog,,,,,,,,,,,,
